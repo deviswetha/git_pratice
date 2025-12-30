@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Smart coffee management system</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Free Website Template" name="keywords">
+    <meta content="Free Website Template" name="description">
+
+    <!-- Favicon -->
+    <link href="{% static 'img/favicon.ico' %}" rel="icon">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"> 
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css' %}" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="{% static 'css/style.min.css' %}" rel="stylesheet">
+    <style>
+        .btn-bright {
+            background: linear-gradient(90deg, #eb8220, #ff8c008e);
+            border-color: #ff8c00;
+            color: #1a1a1a;
+            box-shadow: 0 6px 12px rgba(255,140,0,0.25);
+            transition: transform .15s ease, filter .15s ease;
+        }
+        .btn-bright:hover,
+        .btn-bright:focus {
+            filter: brightness(1.05);
+            transform: translateY(-1px);
+            color: #000;
+        }
+        .nav-bar.scrolled {
+            background-color: rgba(51, 33, 29, 0.9) !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+    </style>
+    <!-- CSS for the simple version -->
+<style>
+/* Simple Login/Signup Form */
+.login-signup-container {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    position: relative;
+    overflow: hidden;
+    width: 90%;
+    max-width: 100%;
+    min-height: 700px;
+    margin: 10px auto;
+    border: 1px solid #e9ecef;
+}
+
+.login-signup-container h1 {
+    font-weight: 700;
+    color: #33211D;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.login-signup-container p {
+    color: #6c757d;
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+}
+
+.login-signup-container .form-container {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    transition: all 0.6s ease-in-out;
+    padding: 40px;
+    background: #fff;
+}
+
+.login-signup-container .sign-in-container {
+    left: 0;
+    width: 50%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+}
+
+.login-signup-container .sign-up-container {
+    left: 0;
+    width: 50%;
+    opacity: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+}
+
+.login-signup-container.right-panel-active .sign-in-container {
+    transform: translateX(100%);
+}
+
+.login-signup-container.right-panel-active .sign-up-container {
+    transform: translateX(100%);
+    opacity: 1;
+    z-index: 5;
+    animation: show 0.6s;
+}
+
+@keyframes show {
+    0%, 49.99% {
+        opacity: 0;
+        z-index: 1;
+    }
+    50%, 100% {
+        opacity: 1;
+        z-index: 5;
+    }
+}
+
+/* Overlay Styles */
+.login-signup-container .overlay-container {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    transition: transform 0.6s ease-in-out;
+    z-index: 100;
+}
+
+.login-signup-container.right-panel-active .overlay-container {
+    transform: translateX(-100%);
+}
+
+.login-signup-container .overlay {
+    background: linear-gradient(to right, #33211D, #4a2c1f);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: 0 0;
+    color: #fff;
+    position: relative;
+    left: -100%;
+    height: 100%;
+    width: 200%;
+    transform: translateX(0);
+    transition: transform 0.6s ease-in-out;
+}
+
+.login-signup-container.right-panel-active .overlay {
+    transform: translateX(50%);
+}
+
+.login-signup-container .overlay-panel {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0 40px;
+    text-align: center;
+    top: 0;
+    height: 100%;
+    width: 50%;
+    transform: translateX(0);
+    transition: transform 0.6s ease-in-out;
+}
+
+.login-signup-container .overlay-left {
+    transform: translateX(-20%);
+}
+
+.login-signup-container.right-panel-active .overlay-left {
+    transform: translateX(0);
+}
+
+.login-signup-container .overlay-right {
+    right: 0;
+    transform: translateX(0);
+}
+
+.login-signup-container.right-panel-active .overlay-right {
+    transform: translateX(20%);
+}
+
+/* Form Styles */
+.login-signup-container .form-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.login-signup-container .form-label {
+    color: #33211D;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.login-signup-container .form-control {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    padding: 12px 15px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.login-signup-container .form-control:focus {
+    background-color: #fff;
+    border-color: #DA9F5B;
+    box-shadow: 0 0 0 0.2rem rgba(218, 159, 91, 0.25);
+}
+
+.login-signup-container .btn-primary {
+    background-color: #DA9F5B;
+    border-color: #DA9F5B;
+    padding: 12px 30px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.login-signup-container .btn-primary:hover {
+    background-color: #be792b;
+    border-color: #be792b;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(190, 121, 43, 0.3);
+}
+
+.login-signup-container .btn-outline-light {
+    border: 2px solid #fff;
+    color: #fff;
+    padding: 10px 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.login-signup-container .btn-outline-light:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Password toggle icon */
+.password-toggle {
+    position: absolute;
+    right: 15px;
+    top: 38px;
+    cursor: pointer;
+    color: #6c757d;
+    z-index: 10;
+}
+
+.password-toggle i {
+    font-size: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .login-signup-container {
+        min-height: auto;
+        margin: 20px auto;
+    }
+    
+    .login-signup-container .form-container {
+        width: 100%;
+        padding: 30px 20px;
+    }
+    
+    .login-signup-container .sign-in-container,
+    .login-signup-container .sign-up-container {
+        width: 100%;
+    }
+    
+    .login-signup-container .overlay-container {
+        display: none;
+    }
+    
+    .login-signup-container.right-panel-active .sign-in-container {
+        transform: translateX(-100%);
+    }
+    
+    .login-signup-container.right-panel-active .sign-up-container {
+        transform: translateX(0);
+    }
+    
+    .login-signup-container h1 {
+        font-size: 1.75rem;
+    }
+}
+
+/* Error styling */
+.is-invalid {
+    border-color: #dc3545 !important;
+}
+
+.invalid-feedback {
+    color: #dc3545;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+/* Forgot password link */
+.forgot-password {
+    font-size: 0.9rem;
+    color: #DA9F5B;
+    text-decoration: none;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+    color: #be792b;
+}
+</style>
+</head>
+
+<body>
+    <!-- Navbar Start -->
+    <div class="container-fluid p-0 nav-bar">
+        <nav class="navbar navbar-expand-lg bg-none navbar-dark fixed-top py-2">
+            <a href="{% url 'main:index' %}" class="navbar-brand px-lg-4 m-0">
+                <h2 class="m-0 display-4 text-uppercase text-white">MOCHA CAFE</h2>
+            </a>
+            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+                <div class="navbar-nav ml-auto p-2">
+                    <a href="{% url 'main:index' %}" class="nav-item nav-link active">Home</a>
+                    <a href="#about" class="nav-item nav-link">About</a>
+                    <a href="#Services" class="nav-item nav-link">Service</a>
+                    <a href="#contact" class="nav-item nav-link">Contact</a>
+                    <a href="#menu" class="nav-item nav-link">Menu</a>
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Pages</a>
+                        <div class="dropdown-menu text-capitalize">
+                            <a href="{% url 'main:orders' %}" class="dropdown-item">Orders</a>
+                            <a href="{% url 'main:billing' %}" class="dropdown-item">Billing</a>
+                            <a href="{% url 'main:inven' %}" class="dropdown-item">Inventory</a>
+                        </div>
+                    </div>
+                    <a href="" class="btn btn-bright font-weight-bold ml-3">sign in / sign up</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Simple Login/Signup Section -->
+    <section class="py-5" style="margin-top: 100px;">
+        <div class="container">
+            <div class="login-signup-container" id="loginSignupContainer">
+                <!-- Sign Up Form -->
+                <div class="form-container sign-up-container">
+                    <form action="#" id="signupForm">
+                        <h1 class="mb-4">Create Account</h1>
+                        
+                        <p class="text-muted mb-4">or use your email for registration</p>
+                        
+                        <!-- Form Fields -->
+                        <div class="form-group">
+                            <label for="name" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="name" placeholder="Enter your full name" required />
+                            <div class="invalid-feedback">Please enter your name.</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" placeholder="Enter your email" required />
+                            <div class="invalid-feedback">Please enter a valid email.</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone" class="form-label">Phone number</label>
+                            <input type="tel" class="form-control" id="phone" placeholder="Enter your phone number" required />
+                            <div class="invalid-feedback">Please enter your phone number.</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="signupPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="signupPassword" placeholder="Create a password" required />
+                            <span class="password-toggle" data-target="signupPassword">
+                                <i class="fas fa-eye"></i>
+                            </span>
+                            <div class="invalid-feedback">Password must be at least 6 characters.</div>
+                        </div>
+                        
+                        <div class="form-group mb-4">
+                            <label for="confirmPassword" class="form-label">Confirm Password</label>
+                            <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm your password" required />
+                            <span class="password-toggle" data-target="confirmPassword">
+                                <i class="fas fa-eye"></i>
+                            </span>
+                            <div class="invalid-feedback">Passwords do not match.</div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100">SIGN UP</button>
+                    </form>
+                </div>
+                
+                <!-- Sign In Form -->
+                <div class="form-container sign-in-container">
+                    <form action="#" id="loginForm">
+                        <h1 class="mb-4">Sign in</h1>
+                        
+                        <p class="text-muted mb-4">or use your account</p>
+                        
+                        <!-- Form Fields -->
+                        <div class="form-group">
+                            <label for="loginEmail" class="form-label">Email or Phone number</label>
+                            <input type="text" class="form-control" id="loginEmail" placeholder="Enter email or phone number" required />
+                            <div class="invalid-feedback">Please enter your email or phone number.</div>
+                        </div>
+                        
+                        <div class="form-group mb-4">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" placeholder="Enter your password" required />
+                            <span class="password-toggle" data-target="loginPassword">
+                                <i class="fas fa-eye"></i>
+                            </span>
+                            <div class="invalid-feedback">Please enter your password.</div>
+                            <div class="text-end mt-2">
+                                <a href="#" class="forgot-password">Forgot your password?</a>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100">SIGN IN</button>
+                    </form>
+                </div>
+                
+                <!-- Overlay Container -->
+                <div class="overlay-container">
+                    <div class="overlay">
+                        <div class="overlay-panel overlay-left">
+                            <div class="text-center">
+                                <h1 class="mb-3">Welcome Back!</h1>
+                                <p class="mb-4">To keep connected with us please login with your personal info</p>
+                                <div class="text-center">
+                                    <hr class="w-50 mx-auto mb-4" style="border-color: rgba(255,255,255,0.3);">
+                                </div>
+                                <button class="btn btn-outline-light px-4" id="signIn">SIGN IN</button>
+                            </div>
+                        </div>
+                        
+                        <div class="overlay-panel overlay-right">
+                            <div class="text-center">
+                                <h1 class="mb-3">Hello, Friend!</h1>
+                                <p class="mb-4">Enter your personal details and start your journey with us</p>
+                                <button class="btn btn-outline-light px-4" id="signUp">SIGN UP</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Start -->
+    <div class="container-fluid footer text-white mt-5 pt-5 px-0 position-relative overlay-top">
+        <div class="row mx-0 pt-5 px-sm-3 px-lg-5 mt-4">
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h4 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">Get In Touch</h4>
+                <p><i class="fa fa-map-marker-alt mr-2"></i>Hyderabad, India</p>
+                <p><i class="fa fa-phone-alt mr-2"></i>+91 9398464101</p>
+                <p class="m-0"><i class="fa fa-envelope mr-2"></i>mochacafe@gmail.com</p>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h4 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">Follow Us</h4>
+                <p>Stay connected for updates, offers, and freshly brewed moments.
+                    Follow us on social media and be part of our coffee-loving community.</p>
+                <div class="d-flex justify-content-start">
+                    <a class="btn btn-lg btn-outline-light btn-lg-square mr-2" href="#"><i class="fab fa-twitter"></i></a>
+                    <a class="btn btn-lg btn-outline-light btn-lg-square mr-2" href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a class="btn btn-lg btn-outline-light btn-lg-square mr-2" href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a class="btn btn-lg btn-outline-light btn-lg-square" href="https://www.instagram.com/devi_swetha_p/"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h4 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">Open Hours</h4>
+                <div>
+                    <h6 class="text-white text-uppercase">Monday - Friday</h6>
+                    <p>8.00 AM - 8.00 PM</p>
+                    <h6 class="text-white text-uppercase">Saturday - Sunday</h6>
+                    <p>2.00 PM - 8.00 PM</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h4 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">Newsletter</h4>
+                <p>Subscribe to receive the latest news, exclusive offers, and special events directly to your inbox.
+                Fresh updates, just like our coffee ☕</p>
+            </div>
+        </div>
+        <div class="container-fluid text-center text-white border-top mt-4 py-4 px-sm-3 px-md-5" style="border-color: rgba(256, 256, 256, .1) !important;">
+            <p class="mb-2 text-white">Copyright &copy; <a class="font-weight-bold" href="#">mocha cafe</a>. All Rights Reserved.</a></p>
+            <p class="m-0 text-white">Designed by <a class="font-weight-bold" href="https://htmlcodex.com">Threemonkeys</a></p>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-bright btn-lg-square back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'lib/easing/easing.min.js' %}"></script>
+    <script src="{% static 'lib/waypoints/waypoints.min.js' %}"></script>
+    <script src="{% static 'lib/owlcarousel/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'lib/tempusdominus/js/moment.min.js' %}"></script>
+    <script src="{% static 'lib/tempusdominus/js/moment-timezone.min.js' %}"></script>
+    <script src="{% static 'lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js' %}"></script>
+
+    <!-- Template Javascript -->
+    <script src="{% static 'js/main.js' %}"></script>
+
+    <!-- Custom JavaScript for Login/Signup -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Toggle between sign in and sign up
+        const signUpButton = document.getElementById('signUp');
+        const signInButton = document.getElementById('signIn');
+        const container = document.getElementById('loginSignupContainer');
+
+        signUpButton.addEventListener('click', () => {
+            container.classList.add('right-panel-active');
+        });
+
+        signInButton.addEventListener('click', () => {
+            container.classList.remove('right-panel-active');
+        });
+
+        // Password toggle functionality
+        document.querySelectorAll('.password-toggle').forEach(toggle => {
+            toggle.addEventListener('click', function() {
+                const targetId = this.getAttribute('data-target');
+                const passwordField = document.getElementById(targetId);
+                const icon = this.querySelector('i');
+                
+                if (passwordField.type === 'password') {
+                    passwordField.type = 'text';
+                    icon.className = 'fas fa-eye-slash';
+                } else {
+                    passwordField.type = 'password';
+                    icon.className = 'fas fa-eye';
+                }
+            });
+        });
+
+        // Remove invalid class on input
+        document.querySelectorAll('.login-signup-container input').forEach(input => {
+            input.addEventListener('input', function() {
+                if (this.classList.contains('is-invalid')) {
+                    this.classList.remove('is-invalid');
+                }
+            });
+        });
+
+        // Login form submission
+        const loginForm = document.getElementById('loginForm');
+        if (loginForm) {
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('loginEmail');
+                const password = document.getElementById('loginPassword');
+                let isValid = true;
+                
+                // Reset previous errors
+                email.classList.remove('is-invalid');
+                password.classList.remove('is-invalid');
+                
+                // Validation
+                if (!email.value.trim()) {
+                    email.classList.add('is-invalid');
+                    isValid = false;
+                }
+                
+                if (!password.value.trim()) {
+                    password.classList.add('is-invalid');
+                    isValid = false;
+                }
+                
+                if (isValid) {
+                    // Simulate login process
+                    console.log('Login attempt with:', email.value);
+                    alert('Login successful! Redirecting...');
+                    // In a real application, you would submit to server here
+                    // window.location.href = "{% url 'main:index' %}";
+                }
+            });
+        }
+        
+        // Signup form submission
+        const signupForm = document.getElementById('signupForm');
+        if (signupForm) {
+            signupForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('name');
+                const email = document.getElementById('email');
+                const phone = document.getElementById('phone');
+                const password = document.getElementById('signupPassword');
+                const confirmPassword = document.getElementById('confirmPassword');
+                let isValid = true;
+                
+                // Reset previous errors
+                [name, email, phone, password, confirmPassword].forEach(field => {
+                    field.classList.remove('is-invalid');
+                });
+                
+                // Validate all required fields
+                [name, email, phone, password, confirmPassword].forEach(field => {
+                    if (!field.value.trim()) {
+                        field.classList.add('is-invalid');
+                        isValid = false;
+                    }
+                });
+                
+                // Check password length
+                if (password.value.trim() && password.value.length < 6) {
+                    password.classList.add('is-invalid');
+                    alert('Password must be at least 6 characters long!');
+                    isValid = false;
+                }
+                
+                // Check password match
+                if (password.value !== confirmPassword.value) {
+                    confirmPassword.classList.add('is-invalid');
+                    alert('Passwords do not match!');
+                    isValid = false;
+                }
+                
+                // Email validation (simple)
+                if (email.value.trim() && !email.value.includes('@')) {
+                    email.classList.add('is-invalid');
+                    isValid = false;
+                }
+                
+                if (isValid) {
+                    // Simulate signup process
+                    console.log('Signup attempt:', {
+                        name: name.value,
+                        email: email.value,
+                        phone: phone.value
+                    });
+                    alert('Account created successfully! Welcome to Mocha Cafe!');
+                    this.reset();
+                    container.classList.remove('right-panel-active'); // Switch to login
+                }
+            });
+        }
+
+        // Navbar scroll effect
+        window.addEventListener("scroll", function () {
+            const navbar = document.querySelector(".navbar");
+            if (window.scrollY > 60) {
+                navbar.classList.add("scrolled");
+            } else {
+                navbar.classList.remove("scrolled");
+            }
+        });
+    });
+    </script>
+</body>
+</html>
